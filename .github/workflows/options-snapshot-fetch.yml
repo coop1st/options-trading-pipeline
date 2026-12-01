@@ -21,7 +21,13 @@ name: Options snapshot fetch
 # (cloud/fetch_options_snapshot.py, wrong_time_reason), as are holidays
 # and a snapshot that already exists. force=true overrides all of that.
 
-run-name: "Options snapshot fetch (${{ inputs.session || 'close' }})"
+# How the routine starts this (since 1 Dec 2026): it pushes a one-line
+# change to dispatch/mid.txt or dispatch/close.txt, and the push trigger
+# below starts the run. Until then it used the GitHub tools in its cloud
+# session; those disappeared on 30 Nov 2026 and a whole day was lost. A
+# push-started run obeys every skip rule (never forced).
+
+run-name: "Options snapshot fetch (${{ inputs.session || (github.event_name == 'push' && contains(github.event.head_commit.message, 'mid') && 'mid') || 'close' }})"
 
 on:
   schedule:
@@ -30,6 +36,11 @@ on:
     # and the later one is a backup that skips if the file exists.
     - cron: "20 20 * * 1-5"
     - cron: "20 21 * * 1-5"
+  push:
+    branches: [master]
+    paths:
+      - "dispatch/mid.txt"
+      - "dispatch/close.txt"
   workflow_dispatch:
     inputs:
       session:
@@ -61,9 +72,17 @@ jobs:
         id: session
         env:
           DISPATCH_SESSION: ${{ github.event.inputs.session }}
+          PUSH_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "session=$DISPATCH_SESSION" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            # Started by the routine's push. Its commit message is
+            # "Start snapshot: mid ..." or "Start snapshot: close ...".
+            case "$PUSH_MESSAGE" in
+              "Start snapshot: mid"*) echo "session=mid" >> "$GITHUB_OUTPUT" ;;
+              *) echo "session=close" >> "$GITHUB_OUTPUT" ;;
+            esac
           else
             echo "session=close" >> "$GITHUB_OUTPUT"
           fi
