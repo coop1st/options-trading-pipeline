@@ -55,6 +55,13 @@ on:
 permissions:
   contents: write
 
+# Never two at once: a routine start and a late scheduled start would both
+# fetch the same snapshot and race to push it. The second one waits, then
+# skips because the file exists.
+concurrency:
+  group: options-snapshot-fetch
+  cancel-in-progress: false
+
 jobs:
   fetch:
     runs-on: ubuntu-latest
