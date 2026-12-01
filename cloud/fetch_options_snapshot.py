@@ -49,20 +49,9 @@ MAX_DTE_DAYS = 75
 # (lost the 2026-10-05 and 2026-10-08 closes).
 MARKET_TZ = ZoneInfo("America/New_York")
 
-# NYSE full-day closures. Without this, a holiday's crons save a stale chain
-# that later gets scored as a trading day. Half-days (e.g. the day after
-# Thanksgiving, Christmas Eve) are trading days and are deliberately NOT
-# listed. THIS LIST NEEDS EXTENDING EACH YEAR (add 2028 before 1 Jan 2028).
-NYSE_FULL_DAY_HOLIDAYS = {
-    # 2026
-    date(2026, 1, 1), date(2026, 1, 19), date(2026, 2, 16), date(2026, 4, 3),
-    date(2026, 5, 25), date(2026, 6, 19), date(2026, 7, 3), date(2026, 9, 7),
-    date(2026, 11, 26), date(2026, 12, 25),
-    # 2027
-    date(2027, 1, 1), date(2027, 1, 18), date(2027, 2, 15), date(2027, 3, 26),
-    date(2027, 5, 31), date(2027, 6, 18), date(2027, 7, 5), date(2027, 9, 6),
-    date(2027, 11, 25), date(2027, 12, 24),
-}
+# The NYSE holiday list and non_trading_reason() live in
+# cloud/market_calendar.py, shared with the nightly email routine.
+from market_calendar import NYSE_FULL_DAY_HOLIDAYS, non_trading_reason  # noqa: E402,F401
 OUT_DIR = "data/github_sync/options_snapshots"
 TIMES_DIR = "data/github_sync/snapshot_times"
 SESSIONS = ("open", "mid", "close", "preclose")
@@ -95,16 +84,6 @@ def wrong_time_reason(session, now_ny):
         return "outside market hours (09:30-16:00)"
     return None
 
-
-def non_trading_reason(day):
-    """Return why `day` is not an NYSE trading day, or None if it is."""
-    if day.weekday() >= 5:
-        return "weekend"
-    if day in NYSE_FULL_DAY_HOLIDAYS:
-        return "NYSE full-day holiday"
-    if day.year > max(d.year for d in NYSE_FULL_DAY_HOLIDAYS):
-        print(f"WARNING: NYSE_FULL_DAY_HOLIDAYS has no entries for {day.year}; extend it")
-    return None
 
 # Tail-hedge instruments for the portfolio-insurance reminder (New Data
 # Prerequisites item 4) -- priority-ordered per hedge type in
