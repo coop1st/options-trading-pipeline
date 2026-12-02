@@ -1,101 +1,101 @@
 {
-  "generated_date": "2026-11-02",
-  "total_terminal_trades": 93,
+  "generated_date": "2026-12-02",
+  "total_terminal_trades": 227,
   "min_trades_for_suggestion": 10,
   "criterion_correlations": {
     "iv_richness": {
-      "n": 93,
-      "correlation": -0.0568
+      "n": 227,
+      "correlation": -0.0489
     },
     "skew_quality": {
-      "n": 93,
-      "correlation": -0.1122
+      "n": 227,
+      "correlation": -0.214
     },
     "risk_reward": {
-      "n": 93,
-      "correlation": -0.1207
+      "n": 227,
+      "correlation": 0.0549
     },
     "pop_proxy": {
-      "n": 93,
-      "correlation": 0.4753
+      "n": 227,
+      "correlation": 0.286
     },
     "term_structure": {
-      "n": 93,
-      "correlation": 0.1384
+      "n": 227,
+      "correlation": 0.1021
     },
     "liquidity": {
-      "n": 93,
-      "correlation": 0.2504
+      "n": 227,
+      "correlation": 0.0031
     },
     "directional_alignment": {
-      "n": 93,
+      "n": 227,
       "correlation": null
     }
   },
   "weight_sensitivity": {
     "iv_richness": {
-      "baseline_correlation": -0.0157,
-      "doubled_weight_correlation": -0.0402,
-      "halved_weight_correlation": 0.0683
+      "baseline_correlation": 0.085,
+      "doubled_weight_correlation": -0.0135,
+      "halved_weight_correlation": 0.1345
     },
     "skew_quality": {
-      "baseline_correlation": -0.0157,
-      "doubled_weight_correlation": -0.012,
-      "halved_weight_correlation": -0.0133
+      "baseline_correlation": 0.085,
+      "doubled_weight_correlation": 0.0823,
+      "halved_weight_correlation": 0.0873
     },
     "risk_reward": {
-      "baseline_correlation": -0.0157,
-      "doubled_weight_correlation": -0.0892,
-      "halved_weight_correlation": 0.1204
+      "baseline_correlation": 0.085,
+      "doubled_weight_correlation": 0.0664,
+      "halved_weight_correlation": 0.1003
     },
     "pop_proxy": {
-      "baseline_correlation": -0.0157,
-      "doubled_weight_correlation": 0.2916,
-      "halved_weight_correlation": -0.0854
+      "baseline_correlation": 0.085,
+      "doubled_weight_correlation": 0.2355,
+      "halved_weight_correlation": 0.0312
     },
     "term_structure": {
-      "baseline_correlation": -0.0157,
-      "doubled_weight_correlation": 0.0396,
-      "halved_weight_correlation": -0.0288
+      "baseline_correlation": 0.085,
+      "doubled_weight_correlation": 0.1042,
+      "halved_weight_correlation": 0.0756
     },
     "liquidity": {
-      "baseline_correlation": -0.0157,
-      "doubled_weight_correlation": 0.0447,
-      "halved_weight_correlation": -0.0276
+      "baseline_correlation": 0.085,
+      "doubled_weight_correlation": 0.0874,
+      "halved_weight_correlation": 0.0798
     },
     "directional_alignment": {
-      "baseline_correlation": -0.0157,
-      "doubled_weight_correlation": -0.0157,
-      "halved_weight_correlation": -0.0157
+      "baseline_correlation": 0.085,
+      "doubled_weight_correlation": 0.085,
+      "halved_weight_correlation": 0.085
     }
   },
   "label_performance": [
     {
       "selection_label": "term_structure_edge+directional_confirmation",
-      "sample_size": 19,
-      "win_rate": 0.842,
-      "avg_realized_pct": 0.411,
+      "sample_size": 58,
+      "win_rate": 0.793,
+      "avg_realized_pct": 0.2241,
       "note": ""
     },
     {
       "selection_label": "directional_confirmation",
-      "sample_size": 12,
-      "win_rate": 0.583,
-      "avg_realized_pct": -0.8835,
-      "note": ""
-    },
-    {
-      "selection_label": "rich_iv+directional_confirmation",
-      "sample_size": 39,
-      "win_rate": 0.744,
-      "avg_realized_pct": 0.2455,
+      "sample_size": 23,
+      "win_rate": 0.652,
+      "avg_realized_pct": -0.0423,
       "note": ""
     },
     {
       "selection_label": "rich_iv+term_structure_edge+directional_confirmation",
-      "sample_size": 23,
-      "win_rate": 0.478,
-      "avg_realized_pct": 0.384,
+      "sample_size": 63,
+      "win_rate": 0.635,
+      "avg_realized_pct": 0.0775,
+      "note": ""
+    },
+    {
+      "selection_label": "rich_iv+directional_confirmation",
+      "sample_size": 83,
+      "win_rate": 0.687,
+      "avg_realized_pct": 0.1268,
       "note": ""
     }
   ],
