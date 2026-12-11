@@ -46,6 +46,10 @@ from db import (
 from greeks import compute_greeks
 from publish import commit_and_push, git_pull
 
+# Shared NYSE calendar (early closes) lives in cloud/.
+sys.path.insert(0, str(PROJECT_DIR / "cloud"))
+from market_calendar import close_hour  # noqa: E402
+
 SNAPSHOTS_DIR = PROJECT_DIR / "data" / "github_sync" / "options_snapshots"
 SIGNALS_DIR = PROJECT_DIR / "data" / "github_sync" / "signals"
 TIMES_DIR = PROJECT_DIR / "data" / "github_sync" / "snapshot_times"
@@ -92,6 +96,8 @@ def best_quoted_session(snapshot_date, sessions, times):
     between 09:45 and 17:00 New York, take the one captured closest to
     the 16:00 close -- but one captured in the last hour of trading
     (15:00 to 16:00) always beats one captured after the market shut.
+    On an early-close day (13:00, cloud/market_calendar.py) the close and
+    last hour move with it: 12:00 to 13:00.
     If none was in the window (or capture times are unknown), fall back
     to the old preference close > mid > open and say so.
 
@@ -117,8 +123,9 @@ def best_quoted_session(snapshot_date, sessions, times):
         ny = ts.astimezone(MARKET_TZ)
         hour = ny.hour + ny.minute / 60
         if ny.date().isoformat() == snapshot_date and WELL_TIMED_FROM <= hour <= WELL_TIMED_TO:
-            last_hour = 15.0 <= hour <= 16.0
-            candidates.append((not last_hour, abs(hour - 16.0), session))
+            closes = close_hour(ny.date())
+            last_hour = closes - 1.0 <= hour <= closes
+            candidates.append((not last_hour, abs(hour - closes), session))
     if candidates:
         return min(candidates)[2], True
     for session in SESSION_PREFERENCE:

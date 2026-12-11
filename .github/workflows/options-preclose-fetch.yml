@@ -7,7 +7,7 @@ name: Options preclose fetch
 #
 # Why so many schedule lines: GitHub starts scheduled jobs anywhere from
 # minutes to 8+ hours late on this repo, so no single cron can be aimed at
-# 15:00-15:50 New York. Instead this fires every 20 minutes across the
+# 15:00-15:50 New York (12:00-12:50 on an early close). Instead this fires every 20 minutes across the
 # day; the first step checks the New York clock and all runs but the one
 # that lands inside the window stop there in a few seconds, before
 # checking anything out. The fetch script repeats the check and also
@@ -34,7 +34,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: "Fetch now even outside 15:00-15:50 New York, on a holiday, or over an existing file"
+        description: "Fetch now even outside the last-hour window, on a holiday, or over an existing file"
         type: boolean
         default: false
 
@@ -50,20 +50,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      # Only the small calendar file is fetched for this check, so the runs
+      # that land outside the window stop in seconds without cloning the repo.
+      # The window is 15:00-15:50 New York, or 12:00-12:50 on an NYSE early
+      # close (cloud/market_calendar.py holds the dates).
+      - name: Fetch the market calendar
+        if: inputs.force != true
+        uses: actions/checkout@v7
+        with:
+          path: gate
+          sparse-checkout: cloud/market_calendar.py
+          sparse-checkout-cone-mode: false
+
       - name: Is it the last hour of trading in New York?
         id: window
         run: |
-          now=$(TZ=America/New_York date +%H%M)
-          dow=$(TZ=America/New_York date +%u)
-          echo "New York time $now, weekday $dow"
           if [ "${{ inputs.force }}" = "true" ]; then
             echo "go=yes" >> "$GITHUB_OUTPUT"
-          elif [ "$dow" -le 5 ] && [ "$((10#$now))" -ge 1500 ] && [ "$((10#$now))" -le 1550 ]; then
+          elif python3 gate/cloud/market_calendar.py --gate preclose; then
             echo "go=yes" >> "$GITHUB_OUTPUT"
           else
-            echo "Outside 15:00-15:50 New York on a weekday; nothing to do."
+            echo "Not the last hour of trading in New York; nothing to do."
             echo "go=no" >> "$GITHUB_OUTPUT"
           fi
+          rm -rf gate
 
       - uses: actions/checkout@v7
         if: steps.window.outputs.go == 'yes'

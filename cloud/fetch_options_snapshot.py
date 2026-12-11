@@ -17,7 +17,7 @@ also skipped when it is started at the wrong time of day for its name
 
 "preclose" is the snapshot the pricing is meant to come from: it is only
 taken if the run actually STARTS in the last hour of trading
-(PRECLOSE_FROM-PRECLOSE_TO, New York time), when bid/ask quotes are live
+(15:00-15:50 New York, 12:00-12:50 on an early-close day), when bid/ask quotes are live
 and tight. GitHub starts scheduled jobs hours late, so
 options-preclose-fetch.yml fires many times through the day and all but
 the one that lands in the window skip here.
@@ -55,34 +55,13 @@ from market_calendar import NYSE_FULL_DAY_HOLIDAYS, non_trading_reason  # noqa: 
 OUT_DIR = "data/github_sync/options_snapshots"
 TIMES_DIR = "data/github_sync/snapshot_times"
 SESSIONS = ("open", "mid", "close", "preclose")
-# New York clock hours. A full fetch takes about 15 minutes, so a start by
-# 15:50 finishes around the 16:00 close.
-PRECLOSE_FROM, PRECLOSE_TO = 15.0, 15.0 + 50 / 60
 
-
-def in_preclose_window(now_ny):
-    hour = now_ny.hour + now_ny.minute / 60
-    return PRECLOSE_FROM <= hour <= PRECLOSE_TO
-
-
-# A session's name must match when it is really captured, because
-# pipeline/merge_and_score.py treats a "close" file as proof the trading
-# day is over and scores the day as soon as one exists. So "close" is
-# refused before the 16:00 New York close, and "open"/"mid" are refused
-# outside market hours (after hours the quotes are stale and wide).
-MARKET_OPEN, MARKET_CLOSE = 9.5, 16.0
-
-
-def wrong_time_reason(session, now_ny):
-    """Why `session` must not be captured at `now_ny`, or None if it may."""
-    hour = now_ny.hour + now_ny.minute / 60
-    if session == "preclose" and not in_preclose_window(now_ny):
-        return "outside the preclose window (15:00-15:50)"
-    if session == "close" and hour < MARKET_CLOSE:
-        return "before the 16:00 close"
-    if session in ("open", "mid") and not (MARKET_OPEN <= hour < MARKET_CLOSE):
-        return "outside market hours (09:30-16:00)"
-    return None
+# The time-of-day rules (which session may start when, including the 13:00
+# early closes) live in cloud/market_calendar.py, shared with the dispatch
+# routines and the preclose workflow's gate. A session's name must match
+# when it is really captured, because pipeline/merge_and_score.py treats a
+# "close" file as proof the trading day is over.
+from market_calendar import wrong_time_reason  # noqa: E402
 
 
 # Tail-hedge instruments for the portfolio-insurance reminder (New Data
