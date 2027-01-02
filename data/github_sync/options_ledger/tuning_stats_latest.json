@@ -1,101 +1,101 @@
 {
-  "generated_date": "2026-12-02",
-  "total_terminal_trades": 227,
+  "generated_date": "2027-01-02",
+  "total_terminal_trades": 458,
   "min_trades_for_suggestion": 10,
   "criterion_correlations": {
     "iv_richness": {
-      "n": 227,
-      "correlation": -0.0489
+      "n": 458,
+      "correlation": -0.0737
     },
     "skew_quality": {
-      "n": 227,
-      "correlation": -0.214
+      "n": 458,
+      "correlation": -0.2797
     },
     "risk_reward": {
-      "n": 227,
-      "correlation": 0.0549
+      "n": 458,
+      "correlation": -0.0033
     },
     "pop_proxy": {
-      "n": 227,
-      "correlation": 0.286
+      "n": 458,
+      "correlation": 0.3571
     },
     "term_structure": {
-      "n": 227,
-      "correlation": 0.1021
+      "n": 458,
+      "correlation": -0.0442
     },
     "liquidity": {
-      "n": 227,
-      "correlation": 0.0031
+      "n": 458,
+      "correlation": 0.0355
     },
     "directional_alignment": {
-      "n": 227,
+      "n": 458,
       "correlation": null
     }
   },
   "weight_sensitivity": {
     "iv_richness": {
-      "baseline_correlation": 0.085,
-      "doubled_weight_correlation": -0.0135,
-      "halved_weight_correlation": 0.1345
+      "baseline_correlation": 0.0142,
+      "doubled_weight_correlation": -0.0432,
+      "halved_weight_correlation": 0.0654
     },
     "skew_quality": {
-      "baseline_correlation": 0.085,
-      "doubled_weight_correlation": 0.0823,
-      "halved_weight_correlation": 0.0873
+      "baseline_correlation": 0.0142,
+      "doubled_weight_correlation": 0.0094,
+      "halved_weight_correlation": 0.017
     },
     "risk_reward": {
-      "baseline_correlation": 0.085,
-      "doubled_weight_correlation": 0.0664,
-      "halved_weight_correlation": 0.1003
+      "baseline_correlation": 0.0142,
+      "doubled_weight_correlation": 0.0129,
+      "halved_weight_correlation": 0.0478
     },
     "pop_proxy": {
-      "baseline_correlation": 0.085,
-      "doubled_weight_correlation": 0.2355,
-      "halved_weight_correlation": 0.0312
+      "baseline_correlation": 0.0142,
+      "doubled_weight_correlation": 0.1944,
+      "halved_weight_correlation": -0.044
     },
     "term_structure": {
-      "baseline_correlation": 0.085,
-      "doubled_weight_correlation": 0.1042,
-      "halved_weight_correlation": 0.0756
+      "baseline_correlation": 0.0142,
+      "doubled_weight_correlation": -0.0017,
+      "halved_weight_correlation": 0.0293
     },
     "liquidity": {
-      "baseline_correlation": 0.085,
-      "doubled_weight_correlation": 0.0874,
-      "halved_weight_correlation": 0.0798
+      "baseline_correlation": 0.0142,
+      "doubled_weight_correlation": 0.0269,
+      "halved_weight_correlation": 0.0091
     },
     "directional_alignment": {
-      "baseline_correlation": 0.085,
-      "doubled_weight_correlation": 0.085,
-      "halved_weight_correlation": 0.085
+      "baseline_correlation": 0.0142,
+      "doubled_weight_correlation": 0.0142,
+      "halved_weight_correlation": 0.0142
     }
   },
   "label_performance": [
     {
       "selection_label": "term_structure_edge+directional_confirmation",
-      "sample_size": 58,
-      "win_rate": 0.793,
-      "avg_realized_pct": 0.2241,
+      "sample_size": 92,
+      "win_rate": 0.783,
+      "avg_realized_pct": 0.1994,
       "note": ""
     },
     {
       "selection_label": "directional_confirmation",
-      "sample_size": 23,
-      "win_rate": 0.652,
-      "avg_realized_pct": -0.0423,
+      "sample_size": 89,
+      "win_rate": 0.708,
+      "avg_realized_pct": 0.1455,
       "note": ""
     },
     {
       "selection_label": "rich_iv+term_structure_edge+directional_confirmation",
-      "sample_size": 63,
-      "win_rate": 0.635,
-      "avg_realized_pct": 0.0775,
+      "sample_size": 87,
+      "win_rate": 0.655,
+      "avg_realized_pct": 0.0918,
       "note": ""
     },
     {
       "selection_label": "rich_iv+directional_confirmation",
-      "sample_size": 83,
-      "win_rate": 0.687,
-      "avg_realized_pct": 0.1268,
+      "sample_size": 190,
+      "win_rate": 0.758,
+      "avg_realized_pct": 0.112,
       "note": ""
     }
   ],
